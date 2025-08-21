@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Carousel</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background-image: transparent;
+      color: #fff;
+      font-family: 'Josefin Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .slider {
+      width: 100%;
+
+    }
+
+    .slider input {
+      display: none;
+    }
+
+    .testimonials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 350px;
+      perspective: 1000px;
+      overflow: hidden;
+    }
+
+    .testimonials .item {
+      width: auto;
+      height: 300px;
+      border: 3px solid #fdfbed;
+      border-radius: 5px;
+      background-color: tranparent;
+      position: absolute;
+      top: 0;
+      box-sizing: border-box;
+      text-align: center;
+      transition: transform 0.4s;
+      box-shadow: 0 10px 15x rgba(0,0,0,0.3);
+      user-select: none;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .testimonials .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0px;
+      border: 3px transparent;
+      display: block;
+    }
+
+    /* Overlay captions */
+    .testimonials .item p,
+    .testimonials .item h2 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      padding: 10px 15px;
+      margin: 0;
+      color: #fff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    }
+
+    .testimonials .item p {
+      bottom: 35px;
+      font-size: 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    }
+
+    .testimonials .item h2 {
+      bottom: 5px;
+      font-size: 13px;
+      font-weight: 400;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .dots label {
+      height: 5px;
+      width: 5px;
+      border-radius: 50%;
+      cursor: pointer;
+      background-color: #413B52;
+      margin: 7px;
+      transition-duration: 0.2s;
+    }
+
+    #t-1:checked ~ .dots label[for="t-1"],
+    #t-2:checked ~ .dots label[for="t-2"],
+    #t-3:checked ~ .dots label[for="t-3"],
+    #t-4:checked ~ .dots label[for="t-4"],
+    #t-5:checked ~ .dots label[for="t-5"] {
+      transform: scale(2);
+      background-color: #413B52;
+    }
+
+    #t-1:checked ~ .dots label[for="t-2"],
+    #t-2:checked ~ .dots label[for="t-1"],
+    #t-2:checked ~ .dots label[for="t-3"],
+    #t-3:checked ~ .dots label[for="t-2"],
+    #t-3:checked ~ .dots label[for="t-4"],
+    #t-4:checked ~ .dots label[for="t-3"],
+    #t-4:checked ~ .dots label[for="t-5"],
+    #t-5:checked ~ .dots label[for="t-4"] {
+      transform: scale(1.5);
+    }
+
+    #t-1:checked ~ .testimonials label[for="t-3"],
+    #t-2:checked ~ .testimonials label[for="t-4"],
+    #t-3:checked ~ .testimonials label[for="t-5"],
+    #t-4:checked ~ .testimonials label[for="t-1"],
+    #t-5:checked ~ .testimonials label[for="t-2"] {
+      transform: translate3d(600px, 0, -180px) rotateY(-25deg);
+      z-index: 2;
+    }
+
+    #t-1:checked ~ .testimonials label[for="t-2"],
+    #t-2:checked ~ .testimonials label[for="t-3"],
+    #t-3:checked ~ .testimonials label[for="t-4"],
+    #t-4:checked ~ .testimonials label[for="t-5"],
+    #t-5:checked ~ .testimonials label[for="t-1"] {
+      transform: translate3d(300px, 0, -90px) rotateY(-15deg);
+      z-index: 3;
+    }
+
+    #t-2:checked ~ .testimonials label[for="t-1"],
+    #t-3:checked ~ .testimonials label[for="t-2"],
+    #t-4:checked ~ .testimonials label[for="t-3"],
+    #t-5:checked ~ .testimonials label[for="t-4"],
+    #t-1:checked ~ .testimonials label[for="t-5"] {
+      transform: translate3d(-300px, 0, -90px) rotateY(15deg);
+      z-index: 3;
+    }
+
+    #t-3:checked ~ .testimonials label[for="t-1"],
+    #t-4:checked ~ .testimonials label[for="t-2"],
+    #t-5:checked ~ .testimonials label[for="t-3"],
+    #t-2:checked ~ .testimonials label[for="t-5"],
+    #t-1:checked ~ .testimonials label[for="t-4"] {
+      transform: translate3d(-600px, 0, -180px) rotateY(25deg);
+    }
+
+    #t-1:checked ~ .testimonials label[for="t-1"],
+    #t-2:checked ~ .testimonials label[for="t-2"],
+    #t-3:checked ~ .testimonials label[for="t-3"],
+    #t-4:checked ~ .testimonials label[for="t-4"],
+    #t-5:checked ~ .testimonials label[for="t-5"] {
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+  <div class="slider">
+    <input type="radio" name="testimonial" id="t-1">
+    <input type="radio" name="testimonial" id="t-2">
+    <input type="radio" name="testimonial" id="t-3" checked>
+    <input type="radio" name="testimonial" id="t-4">
+    <input type="radio" name="testimonial" id="t-5">
+
+    <div class="testimonials">
+      <label class="item" for="t-1">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Australia_%28converted%29.svg" alt="picture">
+        <h2>Australia</h2>
+      </label>
+      <label class="item" for="t-2">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/2560px-Flag_of_France.svg.png" alt="picture">
+        <h2>France</h2>
+      </label>
+      <label class="item" for="t-3">
+        <img src="https://dummyimage.com/800x600/4444ff/ffffff" alt="picture">
+        <p>"Kombucha ennui gluten-free echo park. Ethical chambray snackwave tbh narwhal."</p>
+        <h2>- Jordan, Marketer</h2>
+      </label>
+      <label class="item" for="t-4">
+        <img src="https://dummyimage.com/800x600/ffaa00/ffffff" alt="picture">
+        <p>"Seitan humblebrag shoreditch selvage palo santo. YOLO four loko."</p>
+        <h2>- Sam, Developer</h2>
+      </label>
+      <label class="item" for="t-5">
+        <img src="https://dummyimage.com/800x600/aa00ff/ffffff" alt="picture">
+        <p>"Farm-to-table live-edge letterpress trust fund ennui VHS."</p>
+        <h2>- Taylor, Writer</h2>
+      </label>
+    </div>
+
+    <div class="dots">
+      <label for="t-1"></label>
+      <label for="t-2"></label>
+      <label for="t-3"></label>
+      <label for="t-4"></label>
+      <label for="t-5"></label>
+    </div>
+  </div>
+</body>
+</html>
